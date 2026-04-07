@@ -25,3 +25,46 @@ Stage Summary:
 - All 3 interfaces (parent, status check, admin) working in single page with tab navigation
 - API routes handle CRUD operations with proper validation and error handling
 - Images uploaded to public/uploads with unique filenames
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Add Admin Login System + Camera Capture + Session Authentication
+
+Work Log:
+- Updated Prisma schema with Admin model (id, username, password) and Session model (id, token, adminId, expiresAt)
+- Dropped and recreated database with fresh schema
+- Created src/lib/auth.ts with:
+  - hashPassword() using Node.js crypto.scrypt (salt + derived key)
+  - verifyPassword() for credential validation
+  - createSession() / destroySession() / validateSession() for session management
+  - ensureAdminExists() auto-seeds default admin (admin/admin123)
+  - Cookie helpers: parseCookies, getSessionToken, createSessionCookie, createClearSessionCookie
+- Created API routes:
+  - POST /api/auth/login - validates credentials, creates session, sets HttpOnly cookie
+  - POST /api/auth/logout - destroys session, clears cookie
+  - GET /api/auth/me - checks session validity, returns admin info or 401
+- Built CameraCapture component with WebRTC getUserMedia:
+  - Full-screen camera overlay with video preview
+  - Capture button with visual feedback (scanning animation, corner markers)
+  - Canvas-based photo capture (JPEG, 0.92 quality)
+  - Retake functionality with camera facing toggle (environment/user)
+  - Proper cleanup: stops media tracks on unmount
+- Rebuilt SubmitRequestForm with dual input:
+  - "التقاط بالكاميرا" button opens camera directly
+  - "رفع صورة" button for file picker fallback
+  - Preview with delete option after capture/upload
+- Added LoginForm component for admin tab:
+  - Username + password fields
+  - Protected admin dashboard (shows login if not authenticated)
+  - Session persistence via cookies (7-day expiry)
+- Added logout button in header and admin dashboard
+- All lint checks pass
+
+Stage Summary:
+- Admin authentication system with session-based auth (HttpOnly cookies)
+- Password hashing with scrypt (salt + derived key format)
+- Camera capture using WebRTC getUserMedia with full-screen overlay
+- Protected admin dashboard requiring authentication
+- Auto-seeding of default admin account
+- Professional UI with scanning animation and camera controls
