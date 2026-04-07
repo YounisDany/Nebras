@@ -25,10 +25,12 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body
-        className={`${cairo.variable} font-[family-name:var(--font-cairo)] antialiased bg-background text-foreground`}
+        className={`${cairo.variable} font-[family-name:var(--font-cairo)] antialiased`}
       >
         {children}
-        <Toaster position="top-center" richColors />
+        <Toaster position="top-center" richColors toastOptions={{
+          className: "!rounded-xl !shadow-lg !border-0",
+        }} />
       </body>
     </html>
   );
