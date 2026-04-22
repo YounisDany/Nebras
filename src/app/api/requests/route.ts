@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
 
 export async function POST(request: Request) {
   try {
@@ -41,29 +39,16 @@ export async function POST(request: Request) {
       );
     }
 
-    // Save the image
+    // Generate Base64 string for Vercel serverless support instead of saving to local filesystem
     const bytes = await parentImage.arrayBuffer();
     const buffer = Buffer.from(bytes);
-
-    // Generate unique filename
-    const timestamp = Date.now();
-    const randomStr = Math.random().toString(36).substring(2, 8);
-    const ext = parentImage.name.split(".").pop();
-    const fileName = `${timestamp}_${randomStr}.${ext}`;
-
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-
-    // Ensure upload directory exists
-    await mkdir(uploadDir, { recursive: true });
-
-    const filePath = path.join(uploadDir, fileName);
-    await writeFile(filePath, buffer);
+    const base64Image = `data:${parentImage.type};base64,${buffer.toString("base64")}`;
 
     // Save to database
     const checkoutRequest = await db.checkoutRequest.create({
       data: {
         studentName: studentName.trim(),
-        parentImage: `/uploads/${fileName}`,
+        parentImage: base64Image,
         status: "pending",
       },
     });
