@@ -786,7 +786,7 @@ export default function Home() {
                 <GraduationCap className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-lg font-extrabold text-slate-800 leading-tight">نبراس - الخروج الذكي للطالبات</h1>
+                <h1 className="text-lg font-extrabold text-slate-800 leading-tight">نبراس</h1>
                 <p className="text-[11px] text-slate-400 font-medium">نظام إدارة طلبات الخروج</p>
               </div>
             </div>

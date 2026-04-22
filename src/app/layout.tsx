@@ -10,7 +10,7 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "نبراس | تطبيق الخروج الذكي للطالبات",
+  title: "نبراس",
   description: "نظام إلكتروني لإدارة طلبات خروج الطالبات",
   icons: {
     icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
